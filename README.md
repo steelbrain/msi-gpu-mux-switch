@@ -41,7 +41,7 @@ The firmware contract is characterized for exactly these systems:
 
 | Component | Required value |
 | --- | --- |
-| Laptop | MSI Stealth 16Studio A13VG |
+| Laptop | MSI Stealth 16 Studio A13VG |
 | Motherboard | MS-15F2 |
 | BIOS | E15F2IMS.10F |
 | Architecture | AMD64 |
