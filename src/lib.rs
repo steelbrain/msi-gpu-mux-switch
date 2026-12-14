@@ -492,6 +492,57 @@ mod tests {
     }
 
     #[test]
+    fn clear_switch_interface_bit_advertises_no_modes() {
+        let mut variable = baseline();
+        variable.bytes[5] &= !0x10;
+
+        let info = FirmwareInfo::decode(&variable).unwrap();
+        assert!(!info.new_switch_supported);
+        assert!(info.integrated_supported);
+        assert!(info.discrete_supported);
+        assert!(info.available_modes().is_empty());
+    }
+
+    #[test]
+    fn clear_integrated_bit_removes_only_integrated_mode() {
+        let mut variable = baseline();
+        variable.bytes[5] &= !0x20;
+
+        let info = FirmwareInfo::decode(&variable).unwrap();
+        assert!(!info.integrated_supported);
+        assert_eq!(info.available_modes(), [Mode::MsHybrid, Mode::Discrete]);
+    }
+
+    #[test]
+    fn set_discrete_bit_removes_only_discrete_mode() {
+        let mut variable = baseline();
+        variable.bytes[5] |= 0x40;
+
+        let info = FirmwareInfo::decode(&variable).unwrap();
+        assert!(!info.discrete_supported);
+        assert_eq!(info.available_modes(), [Mode::MsHybrid, Mode::Integrated]);
+    }
+
+    #[test]
+    fn unknown_target_or_current_value_decodes_to_no_mode() {
+        let mut variable = baseline();
+        variable.bytes[5] |= 0x03;
+
+        let info = FirmwareInfo::decode(&variable).unwrap();
+        assert_eq!(info.selected_target_value, 3);
+        assert_eq!(info.selected_target_mode, None);
+        assert_eq!(info.current_mode, Some(Mode::Integrated));
+
+        let mut variable = baseline();
+        variable.bytes[5] |= 0x0c;
+
+        let info = FirmwareInfo::decode(&variable).unwrap();
+        assert_eq!(info.current_value, 3);
+        assert_eq!(info.current_mode, None);
+        assert_eq!(info.selected_target_mode, Some(Mode::Integrated));
+    }
+
+    #[test]
     fn stages_only_target_bits() {
         let before = baseline();
 
