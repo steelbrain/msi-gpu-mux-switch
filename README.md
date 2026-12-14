@@ -47,6 +47,14 @@ The firmware contract is characterized for exactly these systems:
 | Architecture | AMD64 |
 | Operating system | Windows (untested) or Linux |
 
+| Component | Required value |
+| --- | --- |
+| Laptop | MSI Katana 17 B13VFK |
+| Motherboard | MS-17L5 |
+| BIOS | E17L5IMS.11C |
+| Architecture | AMD64 |
+| Operating system | Windows (untested) or Linux (discrete mode verified) |
+
 Normal switching requires an exact model and motherboard match with one of
 these systems. The BIOS is then checked separately against that system's
 validated versions. Diagnostics with `--debug` require the model, motherboard,
