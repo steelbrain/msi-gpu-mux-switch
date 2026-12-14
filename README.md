@@ -29,7 +29,6 @@ The firmware contract is characterized for exactly these systems:
 | Motherboard | MS-15M3 |
 | BIOS | E15M3IMS.116 |
 | Architecture | AMD64 |
-| Operating system | Windows or Linux (untested) |
 
 | Component | Required value |
 | --- | --- |
@@ -37,7 +36,6 @@ The firmware contract is characterized for exactly these systems:
 | Motherboard | MS-15M3 |
 | BIOS | E15M3IMS.10E |
 | Architecture | AMD64 |
-| Operating system | Windows (untested) or Linux |
 
 | Component | Required value |
 | --- | --- |
@@ -45,7 +43,6 @@ The firmware contract is characterized for exactly these systems:
 | Motherboard | MS-15F2 |
 | BIOS | E15F2IMS.10F |
 | Architecture | AMD64 |
-| Operating system | Windows (untested) or Linux |
 
 | Component | Required value |
 | --- | --- |
@@ -53,7 +50,6 @@ The firmware contract is characterized for exactly these systems:
 | Motherboard | MS-17L5 |
 | BIOS | E17L5IMS.11C |
 | Architecture | AMD64 |
-| Operating system | Windows (untested) or Linux |
 
 Normal switching requires an exact model and motherboard match with one of
 these systems. The BIOS is then checked separately against that system's
