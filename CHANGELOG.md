@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for the MSI Katana 17 B13VFK with the MS-17L5 motherboard and BIOS
   E17L5IMS.11C. Diagnostics and switching to discrete mode were verified on
   Linux; integrated mode and Windows switching are untested.
+  ([#5] by [@psychaos999])
 
 ### Fixed
 
@@ -83,5 +84,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [0.1.0]: https://github.com/steelbrain/msi-gpu-mux-switch/releases/tag/v0.1.0
 [#1]: https://github.com/steelbrain/msi-gpu-mux-switch/pull/1
 [#3]: https://github.com/steelbrain/msi-gpu-mux-switch/pull/3
+[#5]: https://github.com/steelbrain/msi-gpu-mux-switch/pull/5
 [@Dannyr87]: https://github.com/Dannyr87
 [@rsd]: https://github.com/rsd
+[@psychaos999]: https://github.com/psychaos999
