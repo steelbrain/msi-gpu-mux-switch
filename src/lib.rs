@@ -47,12 +47,18 @@ pub const HARDWARE_PROFILES: &[HardwareProfile] = &[
         model: "Stealth 16Studio A13VG",
         board: "MS-15F2",
         bios: "E15F2IMS.10F",
-    }, // Example:
-       // HardwareProfile {
-       //     model: "Another model",
-       //     board: "Another board",
-       //     bios: "Another BIOS",
-       // },
+    },
+    HardwareProfile {
+        model: "Katana 17 B13VFK",
+        board: "MS-17L5",
+        bios: "E17L5IMS.11C",
+    },
+    // Example:
+    // HardwareProfile {
+    //     model: "Another model",
+    //     board: "Another board",
+    //     bios: "Another BIOS",
+    // },
 ];
 
 pub(crate) const SECURE_BOOT_VARIABLE_NAME: &str = "SecureBoot";
@@ -429,8 +435,11 @@ mod tests {
             );
         }
 
-        let machine = machine("Stealth 16Studio A13VG", "MS-15F2", "E15F2IMS.999");
-        assert_eq!(validated_bios_versions(&machine), ["E15F2IMS.10F"]);
+        let stealth = machine("Stealth 16Studio A13VG", "MS-15F2", "E15F2IMS.999");
+        assert_eq!(validated_bios_versions(&stealth), ["E15F2IMS.10F"]);
+
+        let katana = machine("Katana 17 B13VFK", "MS-17L5", "E17L5IMS.999");
+        assert_eq!(validated_bios_versions(&katana), ["E17L5IMS.11C"]);
     }
 
     #[test]
@@ -461,6 +470,17 @@ mod tests {
             let machine = machine(model, board, "E15M3IMS.10E");
             assert!(validated_bios_versions(&machine).is_empty());
         }
+    }
+
+    #[test]
+    fn decodes_mshybrid_baseline_with_every_mode_advertised() {
+        let mut variable = baseline();
+        variable.bytes[5] = 0x30;
+
+        let info = FirmwareInfo::decode(&variable).unwrap();
+        assert_eq!(info.selected_target_mode, Some(Mode::MsHybrid));
+        assert_eq!(info.current_mode, Some(Mode::MsHybrid));
+        assert_eq!(info.available_modes(), Mode::ALL);
     }
 
     #[test]

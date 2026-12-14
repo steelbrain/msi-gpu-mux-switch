@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support for the MSI Katana 17 B13VFK with the MS-17L5 motherboard and BIOS
+  E17L5IMS.11C. Diagnostics and switching to discrete mode were verified on
+  Linux; integrated mode and Windows switching are untested.
+
 ### Fixed
 
 - The release `SHA256SUMS` file uses LF line endings for every entry, so
